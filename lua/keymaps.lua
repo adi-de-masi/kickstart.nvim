@@ -47,7 +47,6 @@ map('n', '<leader>m', '<Cmd>MarkdownPreview<CR>', { silent = true })
 map('n', '<leader>gg', '<Cmd> LazyGit <CR>', { desc = 'start LazyGit' })
 
 map('n', '<leader>d', ' Run/Debug')
-map('n', '<leader>se', '<Cmd>Telescope emoji<CR>', { desc = '😃 [S]earch [E]moji' })
 map('n', '<leader>tb', '<Cmd>Telescope buffers<CR>', { desc = 'Telescope: [B]uffers' })
 map('n', '<leader>tq', '<Cmd>Telescope quickfix<CR>', { desc = 'Telescope: [Q]uickfix list' })
 map('n', '<leader>tl', '<Cmd>Telescope loclist<CR>', { desc = 'Telescope: [L]ocation list' })
@@ -71,6 +70,8 @@ map('n', '<leader>e', '<Cmd>Neotree toggle<CR>')
 map('n', '<leader><Tab>', '<Cmd>bn<CR>', { desc = 'next buffer' })
 map('n', '<leader><S-Tab>', '<Cmd>bp<CR>', { desc = 'previous buffer' })
 map('n', '<leader>x', '<Cmd>bd<CR>', { desc = 'delete buffer' })
+
+map('n', '<leader>ca', '<Cmd>CodeCompanionActions<CR>', { desc = 'Code Companion Actions' })
 
 map('n', 'X', ':only<CR>', { desc = 'Close other panes' })
 

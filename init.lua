@@ -762,6 +762,7 @@ do
       json = { 'prettier' },
       jsonc = { 'prettier' },
       sql = { 'sqlfluff' },
+      xml = { 'xmlformatter' },
     },
     formatters = {
       sqlfluff = {

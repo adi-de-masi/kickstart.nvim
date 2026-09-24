@@ -7,30 +7,35 @@ vim.pack.add({
   },
 })
 
--- Configure CodeCompanion
 require("codecompanion").setup({
+  adapters = {
+    http = {
+      lmstudio = function()
+        return require("codecompanion.adapters").extend("openai_compatible", {
+          name = "lmstudio",
+          formatted_name = "LM Studio",
+          env = {
+            url = "http://127.0.0.1:1234",
+            chat_url = "/v1/chat/completions",
+            api_key = "lm-studio-local",
+          },
+          schema = {
+            model = {
+              default = "mlx-community/Qwen3-8B-4bit",
+            },
+          },
+        })
+      end,
+    },
+  },
+
   interactions = {
     chat = {
-      -- You can specify an adapter by name and model (both ACP and HTTP)
-      adapter = {
-        name = "ollama",
-        model = "qwen2.5-coder:14b",
-      },
+      adapter = "lmstudio",
     },
-    -- Or, just specify the adapter by name
     inline = {
-      adapter = "ollama",
+      adapter = "lmstudio",
     },
-    cmd = {
-      adapter = "ollama",
-    },
-    background = {
-      adapter = {
-        name = "ollama",
-      },
-    },
-  },
-  opts = {
-    log_level = "DEBUG", -- or "TRACE"
   },
 })
+
